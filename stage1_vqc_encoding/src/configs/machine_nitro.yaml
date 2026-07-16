@@ -1,0 +1,4 @@
+# machine_nitro.yaml — Intel Core i5-10300H, 4 núcleos, 2.5 GHz, 8 GB RAM
+machine: nitro
+n_qubits: 4
+max_workers: 5

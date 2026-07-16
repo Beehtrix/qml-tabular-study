@@ -1,0 +1,15 @@
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Outputs gerados
+qml_report/
+*.txt
+plots/**/*.png
+
+# JSONs de resultados (pesados)
+results/**/*.json
+
+# macOS
+.DS_Store

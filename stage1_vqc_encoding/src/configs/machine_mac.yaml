@@ -1,0 +1,4 @@
+# machine_mac.yaml — Apple M1 Pro, 10 núcleos, 16 GB RAM
+machine: mac
+n_qubits: 2
+max_workers: 5

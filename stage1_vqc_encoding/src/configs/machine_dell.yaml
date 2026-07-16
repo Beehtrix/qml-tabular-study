@@ -1,0 +1,4 @@
+# machine_dell.yaml — Intel Core i5-4210U, 2 núcleos, 1.7 GHz, 8 GB RAM
+machine: dell
+n_qubits: 2
+max_workers: 4

@@ -1,0 +1,4 @@
+# machine_rpi.yaml — ARM Cortex-A72, 4 núcleos, 1.5 GHz, 2 GB RAM
+machine: rpi
+n_qubits: 2
+max_workers: 2
