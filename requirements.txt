@@ -1,0 +1,17 @@
+# Científico base
+numpy==2.4.2
+scipy==1.17.1
+pandas==3.0.1
+scikit-learn==1.8.0
+
+# Plots
+matplotlib==3.10.8
+
+# Quantum
+pennylane==0.44.0
+pennylane-qiskit==0.45.0
+qiskit==2.3.0
+qiskit-aer==0.17.2
+qiskit-algorithms==0.4.0
+qiskit-machine-learning==0.9.0
+qiskit-ibm-runtime==0.45.1
