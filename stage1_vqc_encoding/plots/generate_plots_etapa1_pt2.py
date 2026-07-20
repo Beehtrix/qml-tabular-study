@@ -13,7 +13,7 @@ Complementa generate_plots_etapa1.py com:
      — por prep     (2 curvas: minmax, qu_prep)
 
 Estrutura de saída:
-  plots/etapa1/
+  plots/
     deltas/
       delta_bloco_a_rxry_{prep}_{machine}_{nq}.png
       delta_bloco_a_rxrz_{prep}_{machine}_{nq}.png

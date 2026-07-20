@@ -4,7 +4,7 @@ generate_plots_etapa1.py — TCC QML | Etapa 1
 Lê JSONs brutos de resultados e gera plots isolados por hipótese.
 
 Estrutura de saída:
-  plots/etapa1/
+  plots/
     bloco_a/   — efeito do re-upload
     bloco_b/   — efeito do tipo de rotação
     bloco_c/   — efeito do pré-processamento
