@@ -1,16 +1,16 @@
 # Cache Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+
 
 # Outputs gerados
-qml_report/
-*.txt
-plots/**/*.png
+**/plots/**/*.png
+**/results/
+**/qml_report/
 
-# JSONs de resultados (pesados)
-results/**/*.json
+# IDEs
+.idea/
+.vscode/
 
 # macOS
 .DS_Store
-.idea/
