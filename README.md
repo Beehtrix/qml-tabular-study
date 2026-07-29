@@ -18,7 +18,7 @@
 
 ### Sobre o Projeto
 
-Este repositório contém o código, os resultados e os plots do Trabalho de Conclusão de Curso em Engenharia de Software pelo **Instituto Nacional de Telecomunicações (Inatel)**, defendido e aprovado em junho de 2026.
+Este repositório contém o código-fonte, os scripts de análise e de geração de gráficos, e os resultados consolidados deste README do Trabalho de Conclusão de Curso em Engenharia de Software pelo **Instituto Nacional de Telecomunicações (Inatel)**, defendido e aprovado em junho de 2026. Os arquivos brutos de execução e imagens geradas permanecem fora do Git por volume e podem ser reproduzidos pelos scripts.
 
 O trabalho investiga, de forma experimental e reprodutível, o desempenho de dois paradigmas de aprendizado de máquina quântico — **Variational Quantum Circuits (VQC)** e **Quantum Kernel (QKernel)** — em classificação binária sobre dados tabulares na era NISQ. Os resultados são comparados com SVMs clássicas e validados em **hardware quântico real da IBM (IBM Marrakesh)**.
 
@@ -124,27 +124,22 @@ qml-tabular-study/
 │
 ├── stage1_vqc_encoding/        # Etapa 1: 1.200 execuções, 4 encodings, 5 níveis de ruído
 │   ├── src/
-│   │   ├── mac/                # Experimentos Mac M1 (2 qubits)
-│   │   ├── dell/               # Experimentos Dell (2 qubits)
-│   │   ├── rpi/                # Experimentos Raspberry Pi (2 qubits)
-│   │   └── windows/            # Experimentos Windows/Nitro (4 qubits)
-│   ├── results/                # JSONs por plataforma e configuração
+│   │   ├── vqc_orig*.py        # VQCs sem data re-upload
+│   │   ├── vqc_enc*.py         # VQCs com data re-upload
+│   │   └── configs/            # Configurações das máquinas experimentais
+│   ├── analysis/               # Análises estatísticas da etapa
 │   └── plots/                  # Gráficos de acurácia, ruído e comparações
 │
 ├── stage2_vqc_vs_qkernel/      # Etapa 2: VQC vs QKernel vs SVM (FakeBrisbane)
-│   ├── src/
-│   │   └── windows/
-│   ├── results/
+│   ├── src/                    # Experimentos VQC, QKernel e SVM
+│   ├── analysis/               # Desempenho, custo, ruído e escalabilidade
 │   └── plots/                  # Fronteira de Pareto, profundidade de circuito, AUC
 │
 ├── stage3_real_hardware/       # Etapa 3: Inferência no IBM Marrakesh (QPU real)
-│   ├── src/
-│   │   └── windows/
-│   ├── results/
+│   ├── src/                    # Simulações FakeBrisbane/FakeMarrakesh e execução real
+│   ├── analysis/               # Análise da lacuna simulador–hardware
 │   └── plots/                  # Deslocamento de decision score, esfera de Bloch
 │
-├── analysis/                   # Scripts de análise estatística compartilhados
-├── shared/                     # Utilitários comuns entre etapas
 └── requirements.txt
 ```
 
@@ -170,20 +165,23 @@ git clone https://github.com/fredericowlassow/qml-tabular-study.git
 cd qml-tabular-study
 
 # Instale as dependências
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 
-# Etapa 1 — exemplo: encoding origB, Mac M1
-python stage1_vqc_encoding/src/mac/qml_mac_origB_prep.py
+# Etapa 1 — exemplo: VQC origB com SSKMM
+python3 stage1_vqc_encoding/src/vqc_origB_sskmm.py
 
 # Etapa 2 — comparação VQC vs QKernel (FakeBrisbane)
-python stage2_vqc_vs_qkernel/src/windows/qml_nitro_origB_brisbane_v6.py
+python3 stage2_vqc_vs_qkernel/src/qml_nitro_origB_brisbane_v6.py
 
-# Etapa 3 — inferência no hardware real (requer token IBM Quantum)
+# Etapa 3 — inferência no hardware real (requer token IBM Quantum e um JSON
+# de pesos produzido previamente pelo script FakeMarrakesh)
 export IBM_QUANTUM_TOKEN=<seu_token>
-python stage3_real_hardware/src/windows/qml_test_marrakesh_origB_wine_fold0.py
+export IBM_WEIGHTS_PATH="stage3_real_hardware/results/<arquivo_fake_marrakesh>.json"
+python3 stage3_real_hardware/src/qml_ibm_real_origB_wine_fold0.py
 ```
 
 > As Etapas 1 e 2 rodam inteiramente em simulação local. A Etapa 3 requer acesso autenticado à [IBM Quantum Platform](https://quantum.ibm.com).
+> Os JSONs e imagens gerados são mantidos fora do Git; cada etapa os grava em seu próprio diretório `results/`.
 
 ---
 
@@ -234,7 +232,7 @@ python stage3_real_hardware/src/windows/qml_test_marrakesh_origB_wine_fold0.py
 
 ### About
 
-This repository contains the code, results, and plots from the undergraduate thesis in Software Engineering at the **National Institute of Telecommunications — Inatel, Brazil**, defended and approved in June 2026.
+This repository contains the source code, analysis and plot-generation scripts, and the consolidated results reported in this README for an undergraduate thesis in Software Engineering at the **National Institute of Telecommunications — Inatel, Brazil**, defended and approved in June 2026. Raw execution outputs and generated images are kept outside Git due to their volume and can be reproduced with the scripts.
 
 The work experimentally and reproducibly investigates two quantum machine learning paradigms — **Variational Quantum Circuits (VQC)** and **Quantum Kernel (QKernel)** — on binary classification tasks over tabular datasets in the NISQ era, benchmarked against classical SVMs and validated on **real IBM quantum hardware (IBM Marrakesh)**.
 
@@ -340,27 +338,22 @@ qml-tabular-study/
 │
 ├── stage1_vqc_encoding/        # Stage 1: 1,200 runs, 4 encodings, 5 noise levels
 │   ├── src/
-│   │   ├── mac/                # Mac M1 experiments (2 qubits)
-│   │   ├── dell/               # Dell experiments (2 qubits)
-│   │   ├── rpi/                # Raspberry Pi experiments (2 qubits)
-│   │   └── windows/            # Windows/Nitro experiments (4 qubits)
-│   ├── results/                # JSONs per platform and configuration
+│   │   ├── vqc_orig*.py        # VQCs without data re-upload
+│   │   ├── vqc_enc*.py         # VQCs with data re-upload
+│   │   └── configs/            # Experimental-machine configurations
+│   ├── analysis/               # Stage statistical analyses
 │   └── plots/                  # Accuracy, noise robustness, and comparison figures
 │
 ├── stage2_vqc_vs_qkernel/      # Stage 2: VQC vs QKernel vs SVM (FakeBrisbane)
-│   ├── src/
-│   │   └── windows/
-│   ├── results/
+│   ├── src/                    # VQC, QKernel, and SVM experiments
+│   ├── analysis/               # Performance, cost, noise, and scalability
 │   └── plots/                  # Pareto frontier, circuit depth, AUC comparison
 │
 ├── stage3_real_hardware/       # Stage 3: Inference on IBM Marrakesh (real QPU)
-│   ├── src/
-│   │   └── windows/
-│   ├── results/
+│   ├── src/                    # FakeBrisbane/FakeMarrakesh simulations and real execution
+│   ├── analysis/               # Simulator-to-hardware gap analysis
 │   └── plots/                  # Decision score shift, Bloch sphere visualization
 │
-├── analysis/                   # Shared statistical analysis scripts
-├── shared/                     # Common utilities across stages
 └── requirements.txt
 ```
 
@@ -386,20 +379,23 @@ git clone https://github.com/fredericowlassow/qml-tabular-study.git
 cd qml-tabular-study
 
 # Install dependencies
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 
-# Stage 1 — example: origB encoding, Mac M1
-python stage1_vqc_encoding/src/mac/qml_mac_origB_prep.py
+# Stage 1 — example: origB VQC with SSKMM
+python3 stage1_vqc_encoding/src/vqc_origB_sskmm.py
 
 # Stage 2 — VQC vs QKernel comparison (FakeBrisbane)
-python stage2_vqc_vs_qkernel/src/windows/qml_nitro_origB_brisbane_v6.py
+python3 stage2_vqc_vs_qkernel/src/qml_nitro_origB_brisbane_v6.py
 
-# Stage 3 — real hardware inference (requires IBM Quantum token)
+# Stage 3 — real hardware inference (requires an IBM Quantum token and a
+# weights JSON previously produced by the FakeMarrakesh script)
 export IBM_QUANTUM_TOKEN=<your_token>
-python stage3_real_hardware/src/windows/qml_test_marrakesh_origB_wine_fold0.py
+export IBM_WEIGHTS_PATH="stage3_real_hardware/results/<fake_marrakesh_file>.json"
+python3 stage3_real_hardware/src/qml_ibm_real_origB_wine_fold0.py
 ```
 
 > Stages 1 and 2 run entirely in local simulation. Stage 3 requires authenticated access to [IBM Quantum Platform](https://quantum.ibm.com).
+> Generated JSON and image files are kept out of Git; each stage writes them to its own `results/` directory.
 
 ---
 

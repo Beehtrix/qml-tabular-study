@@ -2,6 +2,9 @@ numpy==2.4.2
 scipy==1.17.1
 pandas==3.0.1
 scikit-learn==1.8.0
+PyYAML>=6.0
+statsmodels==0.14.6
+scikit-posthocs==0.14.0
 matplotlib==3.10.8
 pennylane==0.44.0
 pennylane-qiskit==0.45.0

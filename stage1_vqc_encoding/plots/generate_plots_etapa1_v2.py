@@ -10,7 +10,9 @@ Estrutura de saída:
     bloco_c/   — efeito do pré-processamento
 
 Uso:
-    python3 generate_plots_etapa1.py --json_dir ~/tcc-results/Mac_Last_1
+    python3 stage1_vqc_encoding/plots/generate_plots_etapa1_v2.py \
+        --json_dir stage1_vqc_encoding/results \
+        --out_dir stage1_vqc_encoding/plots
 
     Opções:
       --json_dir  DIR   Diretório com os JSONs (obrigatório)

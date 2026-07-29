@@ -330,7 +330,7 @@ def run_pipeline(cfg: dict):
     max_workers = cfg["max_workers"]
 
     algorithms  = list(CLASSICAL_MODELS.keys()) + ["VQC"]
-    results_dir = Path("results")
+    results_dir = Path(__file__).resolve().parents[1] / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     tasks = []

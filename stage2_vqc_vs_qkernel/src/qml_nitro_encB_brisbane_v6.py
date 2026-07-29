@@ -646,7 +646,7 @@ def run_experiment(ds_name, fold, tr, te) -> dict:
 # ── Pipeline ──────────────────────────────────────────────────────────────────
 
 def run_pipeline():
-    results_dir = Path("~/tcc-results/Nitro_new").expanduser()
+    results_dir = Path(__file__).resolve().parents[1] / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     if not BRISBANE_AVAILABLE:

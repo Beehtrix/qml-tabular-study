@@ -332,7 +332,7 @@ def run_pipeline(cfg: dict):
     max_workers = cfg["max_workers"]
 
     algorithms  = list(CLASSICAL_MODELS.keys()) + ["VQC"]
-    results_dir = Path("results")
+    results_dir = Path(__file__).resolve().parents[1] / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     tasks = []
@@ -383,4 +383,3 @@ if __name__ == "__main__":
     multiprocessing.set_start_method("spawn", force=True)
     cfg = load_config()
     run_pipeline(cfg)
-
