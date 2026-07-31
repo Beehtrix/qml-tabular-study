@@ -147,7 +147,7 @@ def load_weights_from_json(path: Path) -> tuple:
         raise KeyError(
             "❌ O JSON não contém 'weights_trained'.\n"
             "   Confirme que o Script 1 foi rodado na versão corrigida\n"
-            "   (qml_test_brisbane_origB_wine_fold0.py)."
+            "   (qml_test_marrakesh_origB_wine_fold0.py)."
         )
 
     weights_np = np.array(data["weights_trained"])
