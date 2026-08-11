@@ -2,14 +2,14 @@
 etapa2/main_etapa2.py — Orquestrador da Etapa 2
 ================================================
 Ponto de entrada único. Carrega dados, executa todas as seções
-de análise e salva relatório + CSVs em qml_report/nitro/etapa2/.
+de análise e salva relatório + CSVs em artifacts/analysis/.
 
 Uso:
-    python etapa2/main_etapa2.py --json_dir /path/to/jsons
+    python stage2_vqc_vs_qkernel/analysis/main.py
 
 Argumentos:
     --json_dir   Diretório com os JSONs results_*.json da etapa 2
-    --output_dir Diretório de saída (default: qml_report/nitro/etapa2)
+    --output_dir Diretório de saída (default: artifacts/analysis)
     --plots      Se passado, gera plots (requer matplotlib)
 """
 
@@ -32,6 +32,10 @@ from cost_breakdown import run_cost_section
 from scalability    import run_scalability_section
 from noise_impact   import run_noise_section
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_JSON_DIR = ROOT_DIR / "results" / "Etapa2"
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts" / "analysis"
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CLI
@@ -41,16 +45,13 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Análise Etapa 2 — TCC QML")
     p.add_argument(
         "--json_dir",
-        required=True,
-        help="Diretório com os JSONs results_*.json da etapa 2",
+        default=str(DEFAULT_JSON_DIR),
+        help="Diretório com os JSONs results_*.json da etapa 2 (padrão: results/Etapa2)",
     )
     p.add_argument(
         "--output_dir",
-        default=os.path.join(
-            Path(__file__).resolve().parent.parent,
-            "qml_report", "nitro", "etapa2",
-        ),
-        help="Diretório de saída para relatório e CSVs",
+        default=str(DEFAULT_OUT_DIR),
+        help="Diretório de saída para relatório e CSVs (padrão: artifacts/analysis)",
     )
     p.add_argument(
         "--plots",

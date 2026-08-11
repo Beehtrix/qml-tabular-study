@@ -209,11 +209,10 @@ def load_jsons(
         JSON é carregado normalmente, mas recebe aviso de que ficará
         fora de comparações CVU (build_pairs/ valida encoding/prep).
     """
-    pattern = os.path.join(json_dir, JSON_GLOB)
-    files   = sorted(glob.glob(pattern))
+    files = sorted(str(path) for path in Path(json_dir).rglob(JSON_GLOB))
 
     if not files:
-        sys.exit(f"[ERRO] Nenhum arquivo encontrado: {pattern}")
+        sys.exit(f"[ERRO] Nenhum arquivo encontrado: {json_dir}")
 
     frames:     dict[str, pd.DataFrame]              = {}
     by_machine: dict[str, dict[str, pd.DataFrame]]   = defaultdict(dict)

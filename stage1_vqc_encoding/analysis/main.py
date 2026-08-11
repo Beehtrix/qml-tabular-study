@@ -55,6 +55,10 @@ from anova import anova_section
 from timing_section import timing_section
 from quantum_vs_classical.classical import quantum_vs_classical_section
 from collections import Counter
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_JSON_DIR = ROOT_DIR / "results"
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts" / "analysis"
 # ─────────────────────────────────────────────────────────────────────────────
 # Ponto de entrada
 # ─────────────────────────────────────────────────────────────────────────────
@@ -64,12 +68,12 @@ def main() -> None:
         description="QML Statistical Analysis — Modular v1"
     )
     parser.add_argument(
-        "--json_dir",  default=".",
-        help="Diretório com os JSONs results_*.json (padrão: .)"
+        "--json_dir",  default=str(DEFAULT_JSON_DIR),
+        help="Diretório raiz com os JSONs results_*.json (padrão: results/)"
     )
     parser.add_argument(
-        "--out_dir",   default="qml_report",
-        help="Diretório raiz de saída para relatório e CSVs (padrão: qml_report/)"
+        "--out_dir",   default=str(DEFAULT_OUT_DIR),
+        help="Diretório raiz de saída para relatório e CSVs (padrão: artifacts/analysis/)"
     )
     parser.add_argument(
         "--algorithm", default=DEFAULT_ALGORITHM,

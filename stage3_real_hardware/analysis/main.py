@@ -2,14 +2,14 @@
 main.py — Orquestrador da Etapa 3
 ===================================
 Ponto de entrada único. Carrega os 3 JSONs, executa todas as análises
-e salva relatório + CSVs em output_etapa3/.
+e salva relatório + CSVs em artifacts/analysis/.
 
 Uso:
-    python main.py --json_dir /path/to/Etapa3/jsons
+    python stage3_real_hardware/analysis/main.py
 
 Argumentos:
     --json_dir   Diretório com os 3 JSONs da Etapa 3
-    --output_dir Diretório de saída (default: ./output_etapa3)
+    --output_dir Diretório de saída (default: artifacts/analysis)
 
 Outputs gerados (todos com sufixo <timestamp>):
     report_etapa3_<ts>.txt       — relatório completo de texto
@@ -37,6 +37,10 @@ from loader  import load_all
 from analysis import run_all
 from config  import SEP, BACKEND_ORDER, BACKEND_LABELS
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_JSON_DIR = ROOT_DIR / "results" / "Etapa3"
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts" / "analysis"
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CLI
@@ -46,13 +50,13 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Análise Etapa 3 — TCC QML")
     p.add_argument(
         "--json_dir",
-        required=True,
-        help="Diretório com os 3 JSONs da Etapa 3",
+        default=str(DEFAULT_JSON_DIR),
+        help="Diretório com os 3 JSONs da Etapa 3 (padrão: results/Etapa3)",
     )
     p.add_argument(
         "--output_dir",
-        default=os.path.join(Path(__file__).resolve().parent, "output_etapa3"),
-        help="Diretório de saída para relatório e CSVs (default: ./output_etapa3)",
+        default=str(DEFAULT_OUT_DIR),
+        help="Diretório de saída para relatório e CSVs (padrão: artifacts/analysis)",
     )
     return p.parse_args()
 
