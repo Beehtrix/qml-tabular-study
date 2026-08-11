@@ -5,6 +5,7 @@ __pycache__/
 
 # Outputs gerados
 **/plots/**/*.png
+**/artifacts/
 **/results/
 **/qml_report/
 
