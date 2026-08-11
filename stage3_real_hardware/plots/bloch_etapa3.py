@@ -17,8 +17,8 @@ Saídas:
 
 Uso:
     python3 stage3_real_hardware/plots/bloch_etapa3.py \
-        --json_dir stage3_real_hardware/results \
-        --out_dir stage3_real_hardware/plots/bloch
+        --json_dir stage3_real_hardware/results/Etapa3 \
+        --out_dir stage3_real_hardware/artifacts/bloch
 """
 
 from __future__ import annotations
@@ -31,6 +31,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts" / "bloch"
+DEFAULT_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family":       "DejaVu Sans",
@@ -772,7 +776,11 @@ def plot_bloch_3d_all_samples(experiments: dict, out_dir: Path, machine: str) ->
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--json_dir", required=True)
-    p.add_argument("--out_dir",  default="./plots/etapa3/bloch")
+    p.add_argument(
+        "--out_dir",
+        default=str(DEFAULT_OUT_DIR),
+        help="Diretório de saída (padrão: artifacts/bloch)",
+    )
     p.add_argument("--machine",  default=None)
     return p.parse_args()
 
@@ -786,10 +794,10 @@ def main() -> None:
     print(f"📊 Output   : {out_dir}\n")
 
     try:
-        sys.path.insert(0, str(json_dir.parent))
+        sys.path.insert(0, str(ROOT_DIR / "analysis"))
         from loader import load_all
     except ImportError:
-        sys.exit("[ERRO] loader.py não encontrado.")
+        sys.exit("[ERRO] loader.py não encontrado em stage3_real_hardware/analysis.")
 
     experiments = load_all(str(json_dir))
     if not experiments:

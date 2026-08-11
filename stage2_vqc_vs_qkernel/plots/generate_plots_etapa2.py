@@ -30,12 +30,12 @@ Estrutura de saída:
 
 Uso:
     python3 stage2_vqc_vs_qkernel/plots/generate_plots_etapa2.py \
-        --json_dir stage2_vqc_vs_qkernel/results \
-        --out_dir stage2_vqc_vs_qkernel/plots
+        --json_dir stage2_vqc_vs_qkernel/results/Etapa2 \
+        --out_dir stage2_vqc_vs_qkernel/artifacts
 
     Opções:
       --json_dir  DIR   Diretório com os JSONs (obrigatório)
-      --out_dir   DIR   Raiz de saída (padrão: ./plots/etapa2)
+      --out_dir   DIR   Raiz de saída (padrão: ./artifacts)
       --machine   STR   Nome da máquina para label (padrão: inferido do JSON)
 """
 
@@ -55,6 +55,10 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.colors import LogNorm
 import numpy as np
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts"
+DEFAULT_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Estilo global acadêmico (idêntico à etapa 1)
@@ -1351,8 +1355,8 @@ def parse_args() -> argparse.Namespace:
         help="Diretório com os JSONs de resultados",
     )
     p.add_argument(
-        "--out_dir", default="./plots/etapa2",
-        help="Diretório raiz de saída (padrão: ./plots/etapa2)",
+        "--out_dir", default=str(DEFAULT_OUT_DIR),
+        help="Diretório raiz de saída (padrão: artifacts)",
     )
     p.add_argument(
         "--machine", default=None,

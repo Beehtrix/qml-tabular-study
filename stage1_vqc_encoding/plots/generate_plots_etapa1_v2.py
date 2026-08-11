@@ -4,21 +4,23 @@ generate_plots_etapa1.py — TCC QML | Etapa 1
 Lê JSONs brutos de resultados e gera plots isolados por hipótese.
 
 Estrutura de saída:
-  plots/
+  artifacts/
     bloco_a/   — efeito do re-upload
     bloco_b/   — efeito do tipo de rotação
     bloco_c/   — efeito do pré-processamento
 
 Uso:
-    python3 stage1_vqc_encoding/plots/generate_plots_etapa1_v2.py \
-        --json_dir stage1_vqc_encoding/results \
-        --out_dir stage1_vqc_encoding/plots
+python3 stage1_vqc_encoding/plots/generate_plots_etapa1_v2.py
 
-    Opções:
-      --json_dir  DIR   Diretório com os JSONs (obrigatório)
-      --out_dir   DIR   Raiz de saída (padrão: ./plots)
-      --machine   STR   Nome da máquina para label (padrão: inferido do JSON)
-"""
+Ou, especificando os diretórios:
+python3 stage1_vqc_encoding/plots/generate_plots_etapa1_v2.py \
+    --json_dir stage1_vqc_encoding/results \
+    --out_dir stage1_vqc_encoding/artifacts
+
+Opções:
+  --json_dir  DIR   Diretório com os JSONs (padrão: ./results)
+  --out_dir   DIR   Raiz de saída (padrão: ./artifacts)
+  --machine   STR   Nome da máquina para label (padrão: inferido do JSON)"""
 
 from __future__ import annotations
 
@@ -33,6 +35,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_JSON_DIR = ROOT_DIR / "results"
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts"
 # ─────────────────────────────────────────────────────────────────────────────
 # Estilo global acadêmico
 # ─────────────────────────────────────────────────────────────────────────────
@@ -137,7 +142,7 @@ def load_jsons(json_dir: Path) -> tuple[dict, str, str]:
         machine : nome da máquina (inferido do primeiro registro)
         nq    : "2q" ou "4q"
     """
-    files = sorted(json_dir.glob("results_*.json"))
+    files = sorted(json_dir.rglob("results_*.json"))
     if not files:
         sys.exit(f"[ERRO] Nenhum JSON encontrado em '{json_dir}'.")
 
@@ -908,12 +913,13 @@ def plot_boxplots_tempo(
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "--json_dir", required=True,
-        help="Diretório com os JSONs de resultados",
+        "--json_dir", default=str(DEFAULT_JSON_DIR),
+        help="Diretório com os JSONs de resultados (padrão: results/)",
     )
     p.add_argument(
-        "--out_dir", default=".",
-        help="Diretório raiz de saída (padrão: diretório atual)",
+        "--out_dir",
+        default=str(DEFAULT_OUT_DIR),
+        help="Diretório de saída (padrão: artifacts/)",
     )
     p.add_argument(
         "--machine", default=None,

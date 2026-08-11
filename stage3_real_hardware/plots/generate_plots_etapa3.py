@@ -26,12 +26,12 @@ Estrutura de saída:
 
 Uso:
     python3 stage3_real_hardware/plots/generate_plots_etapa3.py \
-        --json_dir stage3_real_hardware/results \
-        --out_dir stage3_real_hardware/plots
+        --json_dir stage3_real_hardware/results/Etapa3 \
+        --out_dir stage3_real_hardware/artifacts
 
     Opções:
       --json_dir  DIR   Diretório com os JSONs (obrigatório)
-      --out_dir   DIR   Raiz de saída (padrão: ./plots/etapa3)
+      --out_dir   DIR   Raiz de saída (padrão: ./artifacts)
       --machine   STR   Nome da máquina para label (padrão: inferido do JSON)
 """
 
@@ -47,6 +47,10 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import matplotlib.gridspec as gridspec
 import numpy as np
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_OUT_DIR = ROOT_DIR / "artifacts"
+DEFAULT_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Estilo global acadêmico (idêntico ao da Etapa 2)
@@ -1128,8 +1132,8 @@ def parse_args() -> argparse.Namespace:
         help="Diretório com os JSONs de resultados da Etapa 3",
     )
     p.add_argument(
-        "--out_dir", default="./plots/etapa3",
-        help="Diretório raiz de saída (padrão: ./plots/etapa3)",
+        "--out_dir", default=str(DEFAULT_OUT_DIR),
+        help="Diretório raiz de saída (padrão: artifacts)",
     )
     p.add_argument(
         "--machine", default=None,
@@ -1146,13 +1150,12 @@ def main() -> None:
     print(f"📂 JSON dir : {json_dir}")
     print(f"📊 Output   : {out_dir}\n")
 
-    # Importação local do loader (deve estar no mesmo diretório ou no PYTHONPATH)
+    # O loader e sua configuração pertencem ao módulo de análise da Etapa 3.
     try:
-        sys.path.insert(0, str(json_dir.parent))
+        sys.path.insert(0, str(ROOT_DIR / "analysis"))
         from loader import load_all
     except ImportError:
-        sys.exit("[ERRO] loader.py não encontrado. "
-                 "Certifique-se de que loader.py está no mesmo diretório ou no PYTHONPATH.")
+        sys.exit("[ERRO] loader.py não encontrado em stage3_real_hardware/analysis.")
 
     experiments = load_all(str(json_dir))
 
